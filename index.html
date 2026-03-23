@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Khatiyan Upload</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 10px 20px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Upload Khatiyan</h2>
+  <input type="file" id="imageInput"><br><br>
+  <button onclick="upload()">Upload</button>
+  <p id="status"></p>
+</div>
+
+<<script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbziaYreSoRbRBKV4cClEkPEGCVrbB2chNq5gmmRsLgnk99hYTXiNyRC4LI5JQwcFIC6/exec";
+  
+  function upload() {
+    const file = document.getElementById("imageInput").files[0];
+    if (!file) return alert("Select image");
+    
+    const reader = new FileReader();
+    
+    reader.onload = function() {
+      const base64 = reader.result.split(',')[1];
+      
+      fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: new URLSearchParams({
+            image: base64
+          })
+        })
+        .then(() => {
+          document.getElementById("status").innerText = "Uploaded! Check Google Sheet";
+        })
+        .catch(err => {
+          document.getElementById("status").innerText = "Error: " + err;
+        });
+    };
+    
+    reader.readAsDataURL(file);
+  }
+</script>
+
+</body>
+</html>
